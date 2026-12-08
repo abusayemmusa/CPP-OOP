@@ -594,7 +594,59 @@ int main(){
 }
 ========================================================================================================
 ========================================================================================================
-
+swap case friend function
 ========================================================================================================
+#include <iostream>
+using namespace std;
 
+class ClassB;
+
+class ClassA{
+
+private:
+    int num1;
+
+public:
+    ClassA (int val){
+        num1 = val;
+    }
+    void display(){
+        cout<<"class A value: "<<num1<<endl;
+    }
+    friend void swapdata(ClassA &objA, ClassB &objB);;
+};
+
+class ClassB{
+
+private:
+    int num2;
+
+public:
+    ClassB (int val){
+        num2 = val;
+    }
+    void display(){
+        cout<<"class B value: "<<num2<<endl;
+    }
+    friend void swapdata(ClassA &objA, ClassB &objB);
+};
+
+void swapdata(ClassA &objA, ClassB &objB){
+    int temp = objA.num1;
+    objA.num1 = objB.num2;
+    objB.num2 = temp;
+}
+
+int main(){
+    ClassA a(10);
+    ClassB b(20);
+
+    a.display();
+    b.display();
+    swapdata(a, b);
+    a.display();
+    b.display();
+}
+========================================================================================================
+========================================================================================================
 
