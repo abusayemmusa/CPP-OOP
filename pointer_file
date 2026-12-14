@@ -1,0 +1,23 @@
+========================================================================================================
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number = 25;       // A normal integer variable
+    int* ptr = &number;    // Pointer storing the memory address of 'number'
+
+    // Displaying values and memory addresses
+    cout << "Original value of number: " << number << endl;
+    cout << "Memory address of number (&number): " << &number << endl;
+    cout << "Address stored in pointer (ptr): " << ptr << endl;
+    cout << "Value accessed via pointer (*ptr): " << *ptr << endl;
+
+    // Modifying the variable's value using the pointer
+    *ptr = 50;
+
+    cout << "\nAfter changing *ptr to 50:" << endl;
+    cout << "New value of number: " << number << endl;
+
+    return 0;
+}
+========================================================================================================
