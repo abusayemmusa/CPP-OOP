@@ -155,7 +155,90 @@ int main(){
     cout<<area(x, y);
 }
 ========================================================================================================
+operator overloading
 ========================================================================================================
+
+#include <iostream>
+using namespace std;
+
+class Calculator
+{
+    int a, b;
+
+public:
+    void getData()
+    {
+        cout << "Enter two numbers: ";
+        cin >> a >> b;
+    }
+
+    Calculator operator +(Calculator obj)
+    {
+        Calculator temp;
+        temp.a = a + obj.a;
+        temp.b = b + obj.b;
+        return temp;
+    }
+
+    Calculator operator -(Calculator obj)
+    {
+        Calculator temp;
+        temp.a = a - obj.a;
+        temp.b = b - obj.b;
+        return temp;
+    }
+
+    Calculator operator *(Calculator obj)
+    {
+        Calculator temp;
+        temp.a = a * obj.a;
+        temp.b = b * obj.b;
+        return temp;
+    }
+
+    Calculator operator /(Calculator obj)
+    {
+        Calculator temp;
+        temp.a = a / obj.a;
+        temp.b = b / obj.b;
+        return temp;
+    }
+
+    void display()
+    {
+        cout << a << " " << b << endl;
+    }
+};
+
+int main()
+{
+    Calculator c1, c2, c3;
+
+    cout << "Enter first object values:\n";
+    c1.getData();
+
+    cout << "Enter second object values:\n";
+    c2.getData();
+
+    cout << "\nAddition:\n";
+    c3 = c1 + c2;
+    c3.display();
+
+    cout << "Subtraction:\n";
+    c3 = c1 - c2;
+    c3.display();
+
+    cout << "Multiplication:\n";
+    c3 = c1 * c2;
+    c3.display();
+
+    cout << "Division:\n";
+    c3 = c1 / c2;
+    c3.display();
+
+    return 0;
+}
+
 ========================================================================================================
 
 
