@@ -1,4 +1,6 @@
 ========================================================================================================
+pointetr
+========================================================================================================
 #include <iostream>
 using namespace std;
 
@@ -16,6 +18,35 @@ int main() {
     *ptr = 50;
 
     cout << "\nAfter changing *ptr to 50:" << endl;
+    cout << "New value of number: " << number << endl;
+
+    return 0;
+}
+========================================================================================================
+double pointer
+========================================================================================================
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number = 10;          // Normal integer variable
+    int* ptr = &number;       // Single pointer storing the address of 'number'
+    int** dPtr = &ptr;        // Double pointer storing the address of 'ptr'
+
+    // Accessing the value of 'number' at all three levels
+    cout << "Value of number: " << number << endl;
+    cout << "Value using single pointer (*ptr): " << *ptr << endl;
+    cout << "Value using double pointer (**dPtr): " << **dPtr << endl;
+
+    // Displaying the chain of memory addresses
+    cout << "\nAddress of number (&number): " << &number << endl;
+    cout << "Address stored in ptr (ptr): " << ptr << endl;
+    cout << "Address of ptr (&ptr): " << &ptr << endl;
+    cout << "Address stored in dPtr (dPtr): " << dPtr << endl;
+
+    // Modifying 'number' through the double pointer
+    **dPtr = 99;
+    cout << "\nAfter setting **dPtr = 99:" << endl;
     cout << "New value of number: " << number << endl;
 
     return 0;
